@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>mohamed adel 333 — Drinks Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('https://img.freepik.com/free-photo/wooden-texture-background_53876-88628.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 900px;
+      margin: 40px auto;
+    }
+
+    h1 { text-align: center; margin-bottom: 20px; text-transform: uppercase; font-size: 2rem; }
+    h2 { margin-top: 40px; border-bottom: 2px solid #ccc; padding-bottom: 6px; font-size: 1.5rem; }
+
+    .item {
+      display: flex; align-items: center; margin: 20px 0;
+      transition: transform 0.3s ease; cursor: pointer;
+    }
+    .item:hover { transform: scale(1.05); box-shadow: 0 4px 10px rgba(0,0,0,0.15); filter: brightness(1.2); }
+    .item img { width: 120px; height: 120px; object-fit: cover; border-radius: 10px; margin-right: 20px; }
+    .details { flex: 1; }
+    .name { font-weight: bold; font-size: 1.2rem; color: #fff; }
+    .desc { color: #ddd; font-size: 0.95rem; margin: 4px 0; }
+    .price { font-weight: bold; color: #fff; }
+
+    /* Cart Box */
+    .cart {
+      position: fixed; bottom: 20px; left: 20px;
+      background: #fff; color: #333; padding: 20px 25px;
+      border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      min-width: 240px; display: none; opacity: 0;
+      transition: opacity 0.4s ease; font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 1rem; z-index: 9999;
+    }
+    .cart.show { display: block; opacity: 1; }
+    .cart h3 { margin: 0 0 10px; font-size: 1.2rem; color: #000; text-align: center; }
+    .cart ul { list-style: none; padding: 0; margin: 0; }
+    .cart ul li { margin: 6px 0; font-size: 0.95rem; color: #333; display: flex; justify-content: space-between;
+      opacity: 0; transform: translateX(-20px); animation: slideIn 0.4s forwards; }
+    .cart .total { margin-top: 10px; font-weight: bold; text-align: center; color: #000;
+      opacity: 0; transform: translateX(-20px); animation: slideIn 0.4s forwards; }
+    @keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+
+    /* Badge */
+    .badge { position: absolute; top: -10px; right: -10px; background: red; color: #fff;
+      font-size: 0.8rem; font-weight: bold; padding: 4px 8px; border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3); display: none; }
+    .badge.show { display: inline-block; }
+
+    /* Clear button */
+    .clear-btn { margin-top: 12px; display: block; width: 100%; padding: 8px;
+      background: #e74c3c; color: #fff; border: none; border-radius: 8px;
+      cursor: pointer; font-size: 0.9rem; transition: background 0.3s ease; }
+    .clear-btn:hover { background: #c0392b; }
+
+    /* Swipe to Buy */
+    .swipe-container {
+      position: fixed; bottom: 20px; right: 20px;
+      width: 220px; height: 60px; background: #eee;
+      border-radius: 30px; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      overflow: hidden; display: none; align-items: center;
+      padding: 5px; z-index: 9999;
+    }
+    .swipe-container.show { display: flex; }
+    .swipe-track { flex: 1; height: 100%; position: relative; }
+    .swipe-arrow {
+      width: 50px; height: 50px; background: #555; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; position: absolute; left: 0; top: 5px;
+      transition: background 0.3s ease; cursor: grab; z-index: 2;
+    }
+    .swipe-arrow:hover { box-shadow: 0 0 10px rgba(0,255,0,0.6); }
+    .swipe-label {
+      margin-left: 10px; font-size: 0.9rem; color: #333; font-weight: bold;
+      position: absolute; left: 70px; top: 20px; transition: opacity 0.3s ease; z-index: 1;
+    }
+    .swipe-fill {
+      position: absolute; top: 0; left: 0; height: 100%; width: 0%;
+      background: #2ecc71; border-radius: 30px; z-index: 0;
+      transition: width 0.1s linear;
+    }
+  </style>
+</head>
+<body>
+  <div class="menu">
+    <h1>drinks list</h1>
+    <!-- Cold Drinks -->
+    <h2>Cold Drinks</h2>
+    <div class="item"><img src="https://img.freepik.com/premium-psd/glass-lemonade-isolated-transparent-background_191095-56873.jpg?w=2000" alt="Classic Lemonade"><div class="details"><div class="name">Classic Lemonade</div><div class="desc">Fresh lemons, cane sugar, chilled water.</div><div class="price">55 EGP</div></div></div>
+    <div class="item"><img src="https://tse2.mm.bing.net/th/id/OIP.oe4g_jLTvsHVjAh_iNJXdQHaHa?pid=ImgDetMain" alt="Iced Americano"><div class="details"><div class="name">Iced Americano</div><div class="desc">Double espresso over ice, filtered water.</div><div class="price">60 EGP</div></div></div>
+    <div class="item"><img src="https://img.freepik.com/premium-psd/tasty-peach-iced-tea-isolated-transparent-background_927015-5292.jpg?w=740" alt="Peach Iced Tea"><div class="details"><div class="name">Peach Iced Tea</div><div class="desc">Black tea, peach nectar, lemon slice.</div><div class="price">70 EGP</div></div></div>
+    <div class="item"><img src="https://img.freepik.com/premium-psd/glass-mojito-transparent-background_1085577-79711.jpg" alt="Virgin Mojito"><div class="details"><div class="name">Virgin Mojito</div><div class="desc">Lime, mint, soda, a touch of sugar.</div><div class="price">80 EGP</div></div></div>
+       <!-- Hot Drinks -->
+    <h2>Hot Drinks</h2>
+    <div class="item">
+      <img src="https://img.freepik.com/premium-psd/espresso-coffee-glass-transparent-background_812337-2477.jpg?w=2000" alt="Espresso">
+      <div class="details">
+        <div class="name">Espresso</div>
+        <div class="desc">Single shot, rich crema.</div>
+        <div class="price">90 EGP</div>
+      </div>
+    </div>
+    <div class="item">
+      <img src="https://img.freepik.com/premium-psd/cup-cappuccino-transparent-background_80983-10710.jpg?w=2000" alt="Cappuccino">
+      <div class="details">
+        <div class="name">Cappuccino</div>
+        <div class="desc">Espresso, steamed milk, thick foam.</div>
+        <div class="price">75 EGP</div>
+      </div>
+    </div>
+    <div class="item">
+      <img src="https://img.freepik.com/premium-psd/sweet-pumpkin-spice-latte-isolated-transparent-background_886329-6336.jpg" alt="Spiced Date Latte">
+      <div class="details">
+        <div class="name">Spiced Date Latte</div>
+        <div class="desc">Espresso, date syrup, cinnamon, steamed milk.</div>
+        <div class="price">90 EGP</div>
+      </div>
+    </div>
+    <div class="item">
+      <img src="https://img.freepik.com/premium-psd/peppermint-tea-transparent-background_679658-63189.jpg" alt="Moroccan Mint Tea">
+      <div class="details">
+        <div class="name">Moroccan Mint Tea</div>
+        <div class="desc">Green tea, fresh mint, warm infusion.</div>
+        <div class="price">50 EGP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Box -->
+  <div class="cart" id="cartBox">
+    <span class="badge" id="cartBadge">0</span>
+    <h3>🛒 Your Cart</h3>
+    <ul id="cartList"></ul>
+    <p class="total" id="cartTotal">Total: 0 EGP</p>
+    <button class="clear-btn" id="clearCart">Clear Cart</button>
+  </div>
+
+  <!-- Swipe to Buy Control -->
+  <div class="swipe-container" id="swipeContainer">
+    <div class="swipe-fill"></div>
+    <div class="swipe-track">
+      <div class="swipe-arrow">➔</div>
+    </div>
+    <div class="swipe-label" id="swipeLabel">Swipe to Buy</div>
+  </div>
+
+  <script>
+    const items = document.querySelectorAll('.item');
+    const cartBox = document.getElementById('cartBox');
+    const cartList = document.getElementById('cartList');
+    const cartBadge = document.getElementById('cartBadge');
+    const cartTotal = document.getElementById('cartTotal');
+    const clearCartBtn = document.getElementById('clearCart');
+    const swipeContainer = document.getElementById('swipeContainer');
+    const swipeArrow = document.querySelector('.swipe-arrow');
+    const swipeLabel = document.getElementById('swipeLabel');
+    const swipeFill = document.querySelector('.swipe-fill');
+
+    let cart = {};
+    let isDragging = false;
+    let startX, currentX;
+
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        const itemName = item.querySelector('.name').textContent;
+        const itemPrice = parseInt(item.querySelector('.price').textContent);
+
+        if (cart[itemName]) {
+          cart[itemName].count++;
+        } else {
+          cart[itemName] = { count: 1, price: itemPrice };
+        }
+        updateCart();
+      });
+    });
+
+    function updateCart() {
+      cartBox.classList.add('show');
+      cartList.innerHTML = "";
+      let totalPrice = 0;
+      let totalCount = 0;
+
+      for (let item in cart) {
+        const count = cart[item].count;
+        const price = cart[item].price;
+        const itemTotal = count * price;
+        totalPrice += itemTotal;
+        totalCount += count;
+
+        const li = document.createElement('li');
+        li.textContent = `${count} ${item} — ${itemTotal} EGP`;
+        cartList.appendChild(li);
+      }
+
+      cartTotal.textContent = `Total: ${totalPrice} EGP`;
+      cartBadge.textContent = totalCount;
+      cartBadge.classList.add('show');
+
+      // Show swipe control only if cart has items
+      if (totalCount > 0) {
+        swipeContainer.classList.add('show');
+      } else {
+        swipeContainer.classList.remove('show');
+      }
+    }
+
+    clearCartBtn.addEventListener('click', () => {
+      cart = {};
+      cartList.innerHTML = "";
+      cartTotal.textContent = "Total: 0 EGP";
+      cartBadge.textContent = "0";
+      cartBadge.classList.remove('show');
+      swipeContainer.classList.remove('show');
+    });
+
+    // Swipe logic
+    swipeArrow.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      currentX = e.clientX - startX;
+      if (currentX < 0) currentX = 0;
+      if (currentX > 160) currentX = 160;
+      swipeArrow.style.left = currentX + "px";
+
+      // fill background proportionally
+      const percent = (currentX / 160) * 100;
+      swipeFill.style.width = percent + "%";
+
+      // fade out label
+      swipeLabel.style.opacity = 1 - (percent / 100);
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      if (currentX >= 160) {
+        swipeArrow.classList.add('swipe-complete');
+        swipeFill.style.width = "100%";
+        swipeLabel.style.opacity = 0;
+        window.open("https://example.com", "_blank"); // replace with your buy page
+      } else {
+        // reset
+        swipeArrow.style.left = "0px";
+        swipeFill.style.width = "0%";
+        swipeLabel.style.opacity = 1;
+      }
+    });
+  </script>
+</body>
+</html>
